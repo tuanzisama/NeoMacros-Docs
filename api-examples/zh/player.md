@@ -40,3 +40,17 @@ if (aim?.hit) {
   else if (aim.entity) await player.self.interactEntity(aim.entity);
 }
 ```
+
+容器句柄的读写全程使用整屏菜单序号（0.8.0 坐标统一）：`getSlots` 枚举区域，`slot`/`findAll` 读取，`drop` 用同一套槽位号。
+
+```js
+const inv = player.inventory;
+if (inv && inv.kind === 'chest') {
+  // 打开菜单的容器区（双箱为 0..53）
+  const slots = inv.getSlots('container');
+  // 清空容器：每个槽位一发 THROW 点击，一次性全部入队
+  await Promise.all(slots.map((s) => inv.drop(s, true)));
+  // 区域过滤读取与 drop 同坐标系
+  const left = inv.findAll('diamond', 'container');
+}
+```

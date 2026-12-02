@@ -40,3 +40,17 @@ if (aim?.hit) {
   else if (aim.entity) await player.self.interactEntity(aim.entity);
 }
 ```
+
+Container handles speak whole-screen menu order end to end (the 0.8.0 coordinate unification): enumerate a region with `getSlots`, read it with `slot`/`findAll`, and drop with the same indices.
+
+```js
+const inv = player.inventory;
+if (inv && inv.kind === 'chest') {
+  // the container rows of the open menu (0..53 on a double chest)
+  const slots = inv.getSlots('container');
+  // clear the container: one THROW click per slot, all in flight together
+  await Promise.all(slots.map((s) => inv.drop(s, true)));
+  // region-filtered reads answer in the same menu coordinates
+  const left = inv.findAll('diamond', 'container');
+}
+```
