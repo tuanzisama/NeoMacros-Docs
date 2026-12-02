@@ -1,0 +1,12 @@
+package_id: "tuanzi.join_welcome"
+name: "join_welcome"
+version: "1.0.0"
+author: "tuanzi"
+description: "Prints a local welcome greeting when joining a world"
+license: "MIT"
+homepage: "https://neomacros.tuanzi.ink"
+supportURL: "https://github.com/tuanzisama/NeoMacros/issues"
+
+config:
+  event:
+    on: [world:join]

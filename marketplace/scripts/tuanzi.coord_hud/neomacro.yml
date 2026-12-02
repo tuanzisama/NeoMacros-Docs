@@ -1,0 +1,13 @@
+package_id: "tuanzi.coord_hud"
+name: "coord_hud"
+version: "1.0.0"
+author: "tuanzi"
+description: "Displays player coordinates and dimension on the top-left HUD"
+license: "MIT"
+homepage: "https://neomacros.tuanzi.ink"
+supportURL: "https://github.com/tuanzisama/NeoMacros/issues"
+
+config:
+  service:
+    lifecycle: world
+    autostart: true

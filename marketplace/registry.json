@@ -1,0 +1,41 @@
+{
+  "id": "neomacros-official",
+  "name": "NeoMacros Official",
+  "description": "Official curated scripts for NeoMacros",
+  "homepage": "https://neomacros.tuanzi.ink/en/guide/marketplace",
+  "scripts": [
+    {
+      "id": "tuanzi.coord_hud",
+      "title": "坐标 HUD (Coord HUD)",
+      "summary": "在屏幕左上角实时显示玩家坐标与所在维度，零高危权限。",
+      "category": "services",
+      "tags": ["hud", "utility", "display"],
+      "minModVersion": "0.1.0",
+      "mcVersions": ["1.21.6", "26.*"],
+      "releasedAt": "2026-12-02T00:00:00Z",
+      "changelog": "初始官方示例版本，适配 0.8.0 与 26.x。"
+    },
+    {
+      "id": "tuanzi.quick_kit",
+      "title": "快捷状态播报 (Quick Status)",
+      "summary": "按下 Alt+X 在动作栏展示当前坐标、手持物品与生命值。",
+      "category": "keypress",
+      "tags": ["keypress", "utility", "starter"],
+      "minModVersion": "0.1.0",
+      "mcVersions": ["1.21.6", "26.*"],
+      "releasedAt": "2026-12-02T00:00:00Z",
+      "changelog": "初始官方示例版本。"
+    },
+    {
+      "id": "tuanzi.join_welcome",
+      "title": "进世界问候 (Join Welcome)",
+      "summary": "进入世界时在聊天栏输出当前玩家、维度与游戏时间欢迎语。",
+      "category": "event",
+      "tags": ["chat", "event", "starter"],
+      "minModVersion": "0.1.0",
+      "mcVersions": ["1.21.6", "26.*"],
+      "releasedAt": "2026-12-02T00:00:00Z",
+      "changelog": "初始官方示例版本。"
+    }
+  ]
+}

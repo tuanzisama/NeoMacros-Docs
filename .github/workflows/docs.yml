@@ -21,6 +21,7 @@ on:
       - "server/**"
       - "app/**"
       - "public/**"
+      - "marketplace/**"
       - "skills/**"
       - "nuxt.config.ts"
       - "tsconfig.json"
@@ -105,6 +106,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/generate-updates.mjs
+
+      # Official static marketplace source (public/marketplace/index.json + .tar.gz)
+      - name: Generate the official marketplace index and packages
+        run: node scripts/generate-marketplace.mjs
 
       # The site build doubles as validation: it fails when the synced
       # trees cannot produce a working site.

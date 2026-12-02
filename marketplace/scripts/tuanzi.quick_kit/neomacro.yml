@@ -1,0 +1,14 @@
+package_id: "tuanzi.quick_kit"
+name: "quick_kit"
+version: "1.0.0"
+author: "tuanzi"
+description: "Shows quick player status on the actionbar when Alt+X is pressed"
+license: "MIT"
+homepage: "https://neomacros.tuanzi.ink"
+supportURL: "https://github.com/tuanzisama/NeoMacros/issues"
+
+config:
+  keypress:
+    on: keydown
+    key_code: key.keyboard.x
+    modifiers: [alt]
