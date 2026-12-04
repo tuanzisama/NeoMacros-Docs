@@ -21,21 +21,28 @@ editor autocompletion.
 
 ## Folder layout and the manifest
 
-One folder per script, under the category folder that decides its trigger:
+One flat folder per script directly under `macros/`, named after its
+package id (`<author>.<name>`):
 
 ```text
 config/neomacros/
-├── config.json        # mod settings, including trust decisions
+├── config.json              # mod settings, including trust decisions
 └── macros/
-    ├── keypress/<name>/   # fires on a key edge
-    ├── event/<name>/      # fires on declared game events
-    └── services/<name>/   # starts once, keeps itself alive
+    └── <author>.<name>/     # one folder per script; no category subfolders
 ```
 
 Each folder holds `neomacro.yml` (or `neomacro.json`; a sibling `.yml` wins)
 plus its entry file (default `index.js`). Required identity fields: `name`,
-`version`, `author`. Behavior lives in the `config:` block — legacy
+`version`, `author`; the folder name must equal `<author>.<name>`. The
+optional `category` field (`keypress | event | services`) declares the
+trigger type — inferred from the `config:` block when omitted
+(`config.keypress` → keypress, `config.event` → event, otherwise services) —
+but declare it explicitly. Behavior lives in the `config:` block — legacy
 top-level fields (`key`, `lifecycle`, `autostart`, `events`) are rejected.
+Installs still using the legacy `macros/{keypress,event,services}/<pkg>/`
+layout are flattened automatically on first load: the package folder moves
+to the root, `category` is injected, empty category folders are removed;
+same-name conflicts are skipped with a warning, never overwritten.
 
 Event macro:
 
@@ -43,6 +50,7 @@ Event macro:
 name: hello
 version: 1.0.0
 author: you
+category: event
 description: greets you when you join a world
 permissions: ["fs"]          # optional; only what gated APIs need
 

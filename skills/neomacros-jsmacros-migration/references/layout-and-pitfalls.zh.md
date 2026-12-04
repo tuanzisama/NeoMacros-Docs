@@ -6,16 +6,22 @@
 ## 目录与清单
 
 JsMacros 执行脚本文件夹里的每个 `.js`;NeoMacros 一个脚本一个文件夹,
-置于触发类型目录之下:
+平铺在 macros 根目录下(无分类子目录,目录名 = 包 id):
 
 ```text
 config/NeoMacros/macros/        # 数据目录名取模组显示名(改名前的
-├── event/<name>/               #   config/neomacros 旧安装不迁移)
-│   ├── neomacro.yml
-│   └── index.js
-├── services/<name>/
-└── keypress/<name>/
+└── <author>.<name>/            #   config/neomacros 旧安装不迁移)
+    ├── neomacro.yml
+    └── index.js
 ```
+
+脚本类型由清单 `category` 字段声明(`keypress` / `event` / `services`;
+缺省按 config 块推断:config.keypress → keypress,config.event →
+event,否则 services;建议显式声明)。NeoMacros 旧版两级布局
+`macros/{keypress,event,services}/<pkg>/`(按类型分目录)首次加载时
+自动平铺:包文件夹移到 macros 根、注入 `category`、删除空分类目录;
+根目录同名冲突跳过并警告,绝不覆盖——新脚本直接放平铺目录、写上
+`category`(或不写靠推断)即可。
 
 清单必填 `name`、`version`、`author`;行为在 `config:` 块(顶层遗留字段
 `key`、`lifecycle`、`autostart`、`events` 已废除,旧清单报迁移错误):
@@ -24,6 +30,7 @@ config/NeoMacros/macros/        # 数据目录名取模组显示名(改名前的
 name: my-script
 version: 1.0.0
 author: you
+category: event              # 可选;缺省按下方 config 块推断
 permissions: ["fs"]          # 可选:fs | net | command | java
 
 config:

@@ -22,24 +22,25 @@ Migration page: https://neomacros.tuanzi.ink/en/migration/migrating-from-jsmacro
 ### 1. Script layout: flat file → manifest folder
 
 JsMacros executes every `.js` file in its scripts folder. NeoMacros loads
-one folder per script under a trigger-type directory, with a
-`neomacro.yml` manifest and an entry file:
+one flat folder per script directly under `macros/` — no category
+subfolders — with a `neomacro.yml` manifest and an entry file:
 
 ```text
 config/NeoMacros/macros/        # data dir follows the mod display name
-├── event/<name>/               # fires on declared events
-│   ├── neomacro.yml
-│   └── index.js
-├── services/<name>/            # starts once, runs for the session
-└── keypress/<name>/            # fires on a key edge
+└── <author>.<name>/            # one folder per script; folder name = package id
+    ├── neomacro.yml
+    └── index.js
 ```
 
-Manifest (required: `name`, `version`, `author`):
+Manifest (required: `name`, `version`, `author`; the folder name must equal
+`<author>.<name>`):
 
 ```yaml
 name: health-warn
 version: 1.0.0
 author: you
+category: event        # optional: keypress | event | services; inferred
+                       # from the config block when omitted — set it explicitly
 
 config:
   event:
@@ -58,9 +59,11 @@ export function startup(payload) {
 ```
 
 Routing: a top-level `JsMacros.on(...)` session-lifetime script →
-`services/`; a script that wakes on declared events → `event/`; a keybind
-script → `keypress/` with `key_code` (the initial binding is a suggestion,
-not a lock).
+`category: services`; a script that wakes on declared events →
+`category: event`; a keybind script → `category: keypress` with `key_code`
+(the initial binding is a suggestion, not a lock). Installs still using the
+legacy `macros/{keypress,event,services}/<pkg>/` layout are flattened
+automatically on first load, so old paths need no manual fixing.
 
 ### 2. Globals → `neo.*` facades
 
@@ -183,12 +186,13 @@ if (GlobalVars.getBoolean('greet') !== false) {
 }
 ```
 
-NeoMacros — `macros/event/health-warn/neomacro.yml`:
+NeoMacros — `macros/you.health-warn/neomacro.yml`:
 
 ```yaml
 name: health-warn
 version: 1.0.0
 author: you
+category: event
 
 config:
   event:

@@ -17,14 +17,17 @@ NeoMacros 是客户端 Fabric 模组,内嵌 GraalJS 执行标准 ES 模块脚本
 .minecraft/
 └── config/
     └── neomacros/
-        ├── config.json    # 模组设置,含信任决定
-        └── macros/        # 脚本根,一个脚本一个文件夹
-            ├── keypress/  # 按键触发
-            ├── event/     # 声明的游戏事件驱动
-            └── services/  # 启动一次、长期驻留的后台脚本
+        ├── config.json            # 模组设置,含信任决定
+        └── macros/                # 脚本根,平铺,无分类子目录
+            └── <author>.<name>/   # 一个脚本一个文件夹,目录名 = 包 id
 ```
 
-类别文件夹决定触发方式。命令注册等一次性初始化适合放 services 脚本。
+触发类型由清单的 `category` 字段声明:`keypress`(按键触发)、
+`event`(声明的游戏事件驱动)、`services`(启动一次、长期驻留的后台
+脚本)。命令注册等一次性初始化适合放 services 脚本。旧版两级布局
+`macros/{keypress,event,services}/<pkg>/`(按类型分目录)首次加载时
+自动平铺:包文件夹移到 macros 根、注入 `category`、删除空分类目录;
+根目录同名冲突跳过并警告,绝不覆盖。
 
 ## 清单(neomacro.yml / neomacro.json)
 
@@ -32,9 +35,10 @@ NeoMacros 是客户端 Fabric 模组,内嵌 GraalJS 执行标准 ES 模块脚本
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `name` | 是 | 唯一 ID,命令与信任表用它指代脚本 |
+| `name` | 是 | 唯一 ID;目录名为 `<author>.<name>`,命令与信任表用包 id 或裸 name 指代脚本 |
 | `version` | 是 | 版本号 |
 | `author` | 是 | 作者 |
+| `category` | 否 | 类型声明:`keypress` / `event` / `services`;缺省按 config 块推断(config.keypress → keypress,config.event → event,否则 services),建议显式声明 |
 | `description` / `license` / `homepage` / `supportURL` | 否 | 展示信息 |
 | `main` | 否 | 入口文件,默认 `index.js` |
 | `permissions` | 否 | 声明需要的受限能力,如 `["fs"]` |
@@ -77,7 +81,7 @@ config:
 
 | 命令 | 用途 |
 | --- | --- |
-| `/neomacros list` | 查看已加载脚本 |
+| `/neomacros list [category]` | 查看已加载脚本,可按 keypress / event / services 过滤 |
 | `/neomacros reload` | 重扫 macros 目录应用修改 |
 | `/neomacros trust <script>` | 授予脚本声明的能力 |
 | `/neomacros errors` | 打开最近脚本失败列表(含堆栈) |
